@@ -14,8 +14,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 .hd{max-width:760px;margin:auto;padding:12px 16px}
 .hd b{font-size:15px;font-weight:600}
-.steps{display:flex;gap:4px;margin-top:8px}
-.steps i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.steps{display:flex;margin-top:8px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.steps i{height:4px;background:var(--line);transition:width .3s}
 .steps i.on{background:var(--pri)}
 .hd small{color:var(--mute);font-size:13px}
 main{max-width:760px;margin:auto;padding:20px 16px 120px}
@@ -23,8 +23,10 @@ h1{font-size:clamp(22px,5vw,32px);line-height:1.3;margin:16px 0 20px;text-align:
 h2{font-size:22px;line-height:1.3;margin:0 0 4px}
 .sub{color:var(--mute);margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+.q .qt{font-size:18px;line-height:1.5}
 .q.hide{display:none}
 .q.missing{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.part{font-size:14px;font-weight:600;color:var(--pri);margin:6px 0 12px}.part span{color:var(--mute);font-weight:500}
 .qn{font-weight:700;color:var(--pri);margin-right:6px}
 .qt{font-weight:600;margin:0 0 6px}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
@@ -55,9 +57,9 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 .help .path{font-weight:500;font-size:15px}
 .help .path i{font-style:normal;color:var(--mute);margin:0 5px}
 .help .cp{min-height:36px;padding:0 12px;font-size:14px;flex:none}
-.help-foot{display:flex;align-items:center;gap:6px;margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.help-foot{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:12px 14px;border-radius:10px;background:var(--pri);color:#fff;font-size:15px;font-weight:700;line-height:1.45}
 .help-foot span{flex:1}
-.help-foot svg{flex:none;width:16px;height:16px;stroke:var(--mute)}
+.help-foot svg{flex:none;width:22px;height:22px;stroke:#fff}
 .policy{background:var(--pri-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-bottom:10px}
 .policy p{margin:0 0 4px}
 .mx{width:100%;border-collapse:collapse;font-size:14px}
@@ -139,7 +141,7 @@ const PAGES=[
  {id:'A4',n:'A4',t:'s',q:'평소 업무지시나 피드백을 할 때, 부서원의 입장에서 괴롭힘으로 느껴질 수 있는지 스스로 점검하고 있습니까?',o:'항상 점검한다|대체로 점검한다|가끔 점검한다|거의 점검하지 않는다'},
  {id:'A5',n:'A5',t:'m',max:2,q:'관리자로서 직장 내 괴롭힘 예방·대응을 위해 가장 필요한 지원은 무엇입니까? (2개까지 선택)',o:'관리자용 판단기준 및 사례 가이드|사건 인지 시 초기 대응 매뉴얼 및 상담 핫라인|리더십·소통 코칭|외부 전문가(노무사·변호사 등) 자문 지원|관리자 대상 심리상담 지원|하급자의 부당한 행위로부터 관리자를 보호하는 절차|기타'}]},
 {id:'p1b',grp:'B',title:'PART 1-B. 직장 내 괴롭힘',tag:'B형: 실무자(4~7급, 공무직 등)',notice:1,qs:[
- {id:'B1',n:'B1',t:'m',ex:[7],q:'지난 1년(2025년 11월~2026년 현재) 동안 상급자(관리자)로부터 다음과 같은 행위를 경험한 적이 있습니까? (모두 선택)',o:'업무시간 외(퇴근 후·휴일) 불필요한 업무 연락이나 지시|휴가·유연근무 등 정당한 권리 사용을 제한하거나 눈치를 주는 행위|회식·행사 참석 강요|성과 가로채기 또는 부당한 업무 전가|다른 직원 앞에서의 공개적 질책이나 인격 모독|개인 심부름 등 사적 용무 지시|기타|경험한 적 없음'},
+ {id:'B1',n:'B1',t:'m',ex:[7],show:S1,q:'지난 1년(2025년 11월~2026년 현재) 동안 상급자(관리자)로부터 다음과 같은 행위를 경험한 적이 있습니까? (모두 선택)',o:'업무시간 외(퇴근 후·휴일) 불필요한 업무 연락이나 지시|휴가·유연근무 등 정당한 권리 사용을 제한하거나 눈치를 주는 행위|회식·행사 참석 강요|성과 가로채기 또는 부당한 업무 전가|다른 직원 앞에서의 공개적 질책이나 인격 모독|개인 심부름 등 사적 용무 지시|기타|경험한 적 없음'},
  {id:'B2',n:'B2',t:'s',q:'소속 부서의 관리자는 직장 내 괴롭힘 예방과 상호 존중하는 분위기 조성을 위해 노력한다고 생각하십니까?',o:L5},
  {id:'B3',n:'B3',t:'s',q:'직장 내 괴롭힘이 발생한다면 소속 부서의 관리자에게 알리고 도움을 요청할 수 있다고 생각하십니까?',jump:'‘그렇다’를 선택하면 B4번 문항으로 이동합니다.',o:'그렇다|아니다'},
  {id:'B3_1',n:'B3-1',t:'m',q:'관리자에게 도움을 요청하기 어렵다고 생각하는 이유는 무엇입니까? (모두 선택)',show:()=>A.B3===1,o:'관리자가 행위자이거나 행위자와 가까운 관계일 수 있어서|비밀이 유지되지 않을 것 같아서|문제를 축소하거나 덮으려 할 것 같아서|근무평정 등에서 불이익을 받을 것 같아서|관리자가 사건을 처리할 역량이 부족할 것 같아서|기타'},
@@ -212,19 +214,33 @@ for(const q of QS){
 const colOf=q=>`${q.n}. ${q.q.length>40?q.q.slice(0,40)+'…':q.q}`;
 
 const NOTICE={
- 1:{title:'직장 내 괴롭힘 상담',rule:'公社 직장 내 괴롭힘 예방 및 처리지침',mail:'bsm@bmc.busan.kr',path:['NBIIS','인사','인사정보','직장내괴롭힘·갑질고충상담']},
- 2:{title:'성범죄 등 상담',rule:'公社 성범죄 등 예방지침',mail:'penguin913@bmc.busan.kr',path:['NBIIS','인사','인사정보','성범죄 등 고충상담']}};
+ 1:{title:'직장 내 괴롭힘 상담',rule:'公社 직장 내 괴롭힘 예방 및 처리지침',mail:'bsm@bmc.busan.kr',tel:'247',path:['NBIIS','인사','인사정보','직장내괴롭힘·갑질고충상담']},
+ 2:{title:'성범죄 등 상담',rule:'公社 성범죄 등 예방지침',mail:'penguin913@bmc.busan.kr',tel:'245',path:['NBIIS','인사','인사정보','성범죄 등 고충상담']}};
 const ICON_MAIL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
+const ICON_TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 const ICON_SYS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
 const ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function noticeCard(n){const c=NOTICE[n];return `<section class="help" aria-label="${esc(c.title)} 안내"><h3>${esc(c.title)}</h3><p class="help-lead">&lt;${esc(c.rule)}&gt;에 따라 조치가 필요하다고 판단되면 아래 방법으로 개별 상담을 요청해 주세요.</p><div class="help-row"><span class="ic">${ICON_MAIL}</span><div><span class="lab">이메일</span><span class="val mail">${esc(c.mail).replace('@','<wbr>@')}</span></div><button type="button" class="cp" data-copy="${esc(c.mail)}">복사</button></div><div class="help-row"><span class="ic">${ICON_SYS}</span><div><span class="lab">사내 시스템</span><span class="val path">${c.path.map(esc).join('<i>›</i>')}</span></div></div><p class="help-foot">${ICON_LOCK}<span>상담 요청에 관한 모든 사항은 철저히 비밀이 보장됩니다.</span></p></section>`}
+function noticeCard(n){const c=NOTICE[n];return `<section class="help" aria-label="${esc(c.title)} 안내"><h3>${esc(c.title)}</h3><p class="help-lead">&lt;${esc(c.rule)}&gt;에 따라 조치가 필요하다고 판단되면 아래 방법으로 개별 상담을 요청해 주세요.</p><div class="help-row"><span class="ic">${ICON_MAIL}</span><div><span class="lab">이메일</span><span class="val mail">${esc(c.mail).replace('@','<wbr>@')}</span></div><button type="button" class="cp" data-copy="${esc(c.mail)}">복사</button></div><div class="help-row"><span class="ic">${ICON_TEL}</span><div><span class="lab">내선번호</span><span class="val">${esc(c.tel)}</span></div></div><div class="help-row"><span class="ic">${ICON_SYS}</span><div><span class="lab">사내 시스템</span><span class="val path">${c.path.map(esc).join('<i>›</i>')}</span></div></div><p class="help-foot">${ICON_LOCK}<span>상담 요청에 관한 모든 사항은 철저히 비밀이 보장됩니다.</span></p></section>`}
 
-let cur=0,sending=false;
+let cur='intro',sending=false,autoT=null,previewDone=false;
 const pagesFor=()=>PAGES.filter(p=>!p.grp||p.grp===grp());
 const $=s=>document.querySelector(s);
 const visible=q=>!q.show||q.show();
 const isEtc=t=>t==='기타';
+
+// 응답 흐름: 안내 → (파트별) 보이는 문항 한 개씩 → 파트 끝 상담 안내 → 완료
+function flow(){
+ const f=[{k:'intro'}];
+ for(const p of pagesFor()){
+  if(!p.qs)continue;
+  for(const q of p.qs)if(visible(q))f.push({k:'q:'+q.id,q,p});
+  if(p.notice)f.push({k:'n:'+p.id,p,notice:p.notice});
+ }
+ f.push({k:'done'});
+ return f;
+}
+const curItem=()=>{const f=flow();let i=f.findIndex(x=>x.k===cur);if(i<0)i=0;return {f,i,it:f[i]}};
 
 function qHTML(q){
  let h=`<div class="card q" id="w_${q.id}"><p class="qt"><span class="qn">${q.n})</span>${esc(q.q)}</p>`;
@@ -243,20 +259,25 @@ function qHTML(q){
 }
 
 function render(){
- const ps=pagesFor();const p=ps[cur];
- $('#steps').innerHTML=ps.map((x,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('');
- $('#where').textContent=p.done?'응답 완료':`${cur+1} / ${ps.length-1} · ${p.title}`;
- $('#prev').hidden=cur===0||p.done;
- $('#next').textContent=p.intro?'설문 시작':(ps[cur+1]&&ps[cur+1].done?'제출':'다음');
- $('#next').hidden=!!p.done;
+ clearTimeout(autoT);
+ const {f,i,it}=curItem();
+ const qs=f.filter(x=>x.q),qi=qs.indexOf(it),done=it.k==='done';
+ const pct=done?100:it.k==='intro'?0:Math.round(((qi<0?qs.findIndex(x=>f.indexOf(x)>i):qi)+(qi<0?0:1))/qs.length*100);
+ $('#steps').innerHTML=`<i class="on" style="flex:none;width:${Math.max(0,Math.min(100,pct))}%"></i>`;
+ $('#where').textContent=done?'응답 완료':it.k==='intro'?'설문 안내':it.q?`${qi+1} / ${qs.length} · ${it.p.title}`:'상담 안내';
+ $('#prev').hidden=it.k==='intro'||done;
+ $('#next').textContent=it.k==='intro'?'설문 시작':(f[i+1]&&f[i+1].k==='done'?'제출':'다음');
+ $('#next').hidden=done;
  $('#sendmsg').textContent='';
  let h='';
- if(p.intro){
-  h=`<h1>2026년 직장 내 괴롭힘 및 성범죄 등<br>근절을 위한 실태조사</h1><div class="card intro"><p>안녕하십니까?</p><p>우리 公社는 근로기준법 제76조의2(직장 내 괴롭힘의 금지) 및 남녀고용평등법 제12조(직장 내 성희롱의 금지) 등 법령을 준수하고 인권경영 실현 및 인권존중문화 확산에 이바지함을 목적으로 직장 내 괴롭힘·갑질·성범죄 등 실태조사를 시행하여 우리 公社의 현주소를 파악하고자 합니다.</p><p>올해 조사는 직급별 특성과 인식 차이를 정확히 파악하기 위하여 관리자(1~3급)와 실무자(4~7급 등)의 일부 문항을 달리 구성하였습니다. 이는 특정 집단을 평가하거나 책임을 묻기 위한 것이 아니며, 집단별 결과는 응답자를 특정할 수 없도록 통계 처리하여 정책 수립에만 활용합니다.</p><p>귀하께서 응답하신 내용은 통계법 제33조 비밀의 보호 등의 조항에 따라 절대 비밀이 보장되며, 조사내용은 정책 수립 목적 외의 다른 용도로 절대 사용되지 않습니다.</p><p>바쁘시더라도 본 설문에 협조하여 주시면 대단히 감사하겠습니다.</p><ul class="meta"><li>○ 설문기간 : 2026. 12. 1. ~ 2026. 12. 15.</li><li>○ 직장 내 괴롭힘 및 성희롱 등 행위 조사 대상 기간 : 2025. 11. ~ 현재</li><li>○ 설문대상 : 전 직원(임원 제외)</li><li>○ 소요시간 : 약 15분</li></ul></div><p class="tiny">응답 내용에 따라 해당 문항만 표시되고, 해당하지 않는 문항은 건너뜁니다. 이름이나 이메일 등 개인을 식별할 수 있는 정보는 수집하지 않습니다.</p>${LOGO?`<div class="logo"><img src="${LOGO}" alt="BMC 부산도시공사"></div>`:''}`;
- }else if(p.done){
-  h=`<h1>응답해 주셔서 대단히 감사합니다.</h1><p class="sub" style="text-align:center">설문이 정상적으로 제출되었습니다. 이 창을 닫으셔도 됩니다.</p><h2 class="help-h">도움이 필요하시면</h2><div class="help-grid">${noticeCard(1)}${noticeCard(2)}</div>`;
+ if(it.k==='intro'){
+  h=`<h1>2026년 직장 내 괴롭힘 및 성범죄 등<br>근절을 위한 실태조사</h1><div class="card intro"><p>안녕하십니까?</p><p>우리 公社는 근로기준법 제76조의2(직장 내 괴롭힘의 금지) 및 남녀고용평등법 제12조(직장 내 성희롱의 금지) 등 법령을 준수하고 인권경영 실현 및 인권존중문화 확산에 이바지함을 목적으로 직장 내 괴롭힘·갑질·성범죄 등 실태조사를 시행하여 우리 公社의 현주소를 파악하고자 합니다.</p><p>올해 조사는 직급별 특성과 인식 차이를 정확히 파악하기 위하여 관리자(1~3급)와 실무자(4~7급 등)의 일부 문항을 달리 구성하였습니다. 이는 특정 집단을 평가하거나 책임을 묻기 위한 것이 아니며, 집단별 결과는 응답자를 특정할 수 없도록 통계 처리하여 정책 수립에만 활용합니다.</p><p>귀하께서 응답하신 내용은 통계법 제33조 비밀의 보호 등의 조항에 따라 절대 비밀이 보장되며, 조사내용은 정책 수립 목적 외의 다른 용도로 절대 사용되지 않습니다.</p><p>바쁘시더라도 본 설문에 협조하여 주시면 대단히 감사하겠습니다.</p><ul class="meta"><li>○ 설문기간 : 2026. 12. 1. ~ 2026. 12. 15.</li><li>○ 직장 내 괴롭힘 및 성희롱 등 행위 조사 대상 기간 : 2025. 11. ~ 현재</li><li>○ 설문대상 : 전 직원(임원 제외)</li><li>○ 소요시간 : 약 15분</li></ul></div><p class="tiny">한 화면에 한 문항씩 표시되며, 응답 내용에 따라 해당하지 않는 문항은 자동으로 건너뜁니다. 잘못 선택한 경우 [이전] 버튼으로 돌아가 고칠 수 있습니다. 이름이나 이메일 등 개인을 식별할 수 있는 정보는 수집하지 않습니다.</p>${LOGO?`<div class="logo"><img src="${LOGO}" alt="BMC 부산도시공사"></div>`:''}`;
+ }else if(done){
+  h=`<h1>응답해 주셔서 대단히 감사합니다.</h1><p class="sub" style="text-align:center">${previewDone?'미리보기 화면이라 응답은 저장되지 않았습니다.':'설문이 정상적으로 제출되었습니다. 이 창을 닫으셔도 됩니다.'}</p><h2 class="help-h">도움이 필요하시면</h2><div class="help-grid">${noticeCard(1)}${noticeCard(2)}</div>`;
+ }else if(it.q){
+  h=`<p class="part">${esc(it.p.title)}${it.p.tag?` <span>[${esc(it.p.tag)}]</span>`:''}</p>`+qHTML(it.q);
  }else{
-  h=`<h2>${esc(p.title)}</h2><p class="sub">${p.tag?esc('['+p.tag+']'):''}</p>`+p.qs.map(qHTML).join('')+(p.notice?noticeCard(p.notice):'');
+  h=`<p class="part">${esc(it.p.title)}</p><p class="sub">이 파트의 문항을 모두 마쳤습니다. 상담이 필요하신 경우 아래 방법으로 요청하실 수 있습니다.</p>`+noticeCard(it.notice);
  }
  $('#main').innerHTML=h;
  restore();refresh();window.scrollTo(0,0);
@@ -327,6 +348,10 @@ document.addEventListener('change',e=>{
   if(!q.o.some((o,k)=>isEtc(o)&&(Array.isArray(A[q.id])?A[q.id].includes(k):A[q.id]===k)))delete A[q.id+'_etc'];
   document.getElementById('w_'+q.id).classList.remove('missing');
   refresh();
+  // 단일 선택은 잠시 후 자동으로 다음 문항 ('기타'는 내용 입력 후 [다음])
+  clearTimeout(autoT);
+  if(q.t==='s'&&!isEtc(q.o[i])){const key=cur;autoT=setTimeout(()=>{if(cur===key&&!sending)goNext()},350)}
+  else if(q.t==='s'){const ta=document.querySelector(`[data-etc="${q.id}"]`);if(ta)ta.focus()}
  }
  if(t.dataset.mx){const o=A[t.dataset.mx]||(A[t.dataset.mx]={});o[t.dataset.r]=+t.value;const w=document.getElementById('w_'+t.dataset.mx);if(answered(QS.find(x=>x.id===t.dataset.mx)))w.classList.remove('missing')}
 });
@@ -339,35 +364,45 @@ function flash(q,msg){const w=document.getElementById('w_'+q.id),er=w.querySelec
 
 function submit(){
  const btn=$('#next'),msg=$('#sendmsg');
- if(!ENDPOINT){msg.textContent='응답 저장 주소(ENDPOINT)가 설정되지 않았습니다.';return}
+ if(!ENDPOINT){
+  if(/claudeusercontent\.com$/.test(location.hostname)||location.protocol==='file:'){previewDone=true;cur='done';render();return}
+  msg.textContent='응답 저장 주소(ENDPOINT)가 설정되지 않았습니다. 담당자에게 알려 주세요.';return}
  sending=true;btn.disabled=true;$('#prev').disabled=true;btn.textContent='제출 중…';msg.textContent='';
  const fail=()=>{sending=false;btn.disabled=false;$('#prev').disabled=false;btn.textContent='제출';msg.textContent='제출하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 [제출]을 눌러 주세요.'};
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload()),signal:ctl.signal})
-  .then(()=>{clearTimeout(tm);sending=false;btn.disabled=false;$('#prev').disabled=false;cur++;render()})
+  .then(()=>{clearTimeout(tm);sending=false;btn.disabled=false;$('#prev').disabled=false;cur='done';render()})
   .catch(()=>{clearTimeout(tm);fail()});
 }
 
-$('#next').addEventListener('click',()=>{
+function goNext(){
  if(sending)return;
- const ps=pagesFor(),p=ps[cur];
- if(p.qs){
-  const miss=p.qs.filter(q=>visible(q)&&!answered(q));
-  for(const q of p.qs)document.getElementById('w_'+q.id).classList.toggle('missing',miss.includes(q));
-  for(const q of miss){const er=document.getElementById('w_'+q.id).querySelector('.err');er.textContent=A[q.id]!=null?'‘기타’ 내용을 입력해 주세요.':'이 문항에 응답해 주세요.'}
-  if(miss.length){document.getElementById('w_'+miss[0].id).scrollIntoView({behavior:'smooth',block:'center'});return}
+ clearTimeout(autoT);
+ const {f,i,it}=curItem();
+ if(it.q&&!answered(it.q)){
+  const w=document.getElementById('w_'+it.q.id);w.classList.add('missing');
+  w.querySelector('.err').textContent=A[it.q.id]!=null?'‘기타’ 내용을 입력해 주세요.':'이 문항에 응답해 주세요.';
+  return;
  }
- if(ps[cur+1]&&ps[cur+1].done){submit();return}
- cur++;render();
-});
-$('#prev').addEventListener('click',()=>{if(cur>0&&!sending){cur--;render()}});
+ const nx=f[i+1];
+ if(!nx)return;
+ if(nx.k==='done'){submit();return}
+ cur=nx.k;render();
+}
+function goPrev(){
+ if(sending)return;
+ const {f,i}=curItem();
+ if(i>0){cur=f[i-1].k;render()}
+}
+$('#next').addEventListener('click',goNext);
+$('#prev').addEventListener('click',goPrev);
 document.addEventListener('click',e=>{
  const cp=e.target.closest&&e.target.closest('.cp');
  if(cp){const t=cp.dataset.copy,done=m=>{cp.textContent=m;setTimeout(()=>cp.textContent='복사',1500)};
   const legacy=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();done(ok?'복사됨':'복사 실패')}catch(_){done('복사 실패')}};
   try{navigator.clipboard.writeText(t).then(()=>done('복사됨'),legacy)}catch(_){legacy()}}
 });
-window.__survey={A,QS,payload,pagesFor,get cur(){return cur}};
+window.__survey={A,QS,payload,pagesFor,flow,get cur(){return cur}};
 render();
 }
 </script>
