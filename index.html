@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>직장 내 괴롭힘·성범죄 실태조사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1a1d22;--mute:#5d6470;--line:#dfe2e7;--pri:#2d5fa8;--pri-soft:#eaf0fa;--err:#c2352a}
+@media(prefers-color-scheme:dark){:root{--bg:#121519;--card:#1b1f25;--ink:#e8eaee;--mute:#9aa2ae;--line:#2c323b;--pri:#7fa8e6;--pri-soft:#1e2a3d;--err:#ff8a80}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.hd{max-width:760px;margin:auto;padding:12px 16px}
+.hd b{font-size:15px;font-weight:600}
+.steps{display:flex;gap:4px;margin-top:8px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--pri)}
+.hd small{color:var(--mute);font-size:13px}
+main{max-width:760px;margin:auto;padding:20px 16px 120px}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.3;margin:16px 0 20px;text-align:center}
+h2{font-size:22px;line-height:1.3;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+.q.hide{display:none}
+.q.missing{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.qn{font-weight:700;color:var(--pri);margin-right:6px}
+.qt{font-weight:600;margin:0 0 6px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.jump{display:inline-block;font-size:13px;background:var(--pri-soft);color:var(--pri);border-radius:6px;padding:2px 8px;margin:0 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:6px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft)}
+.opt input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--pri);flex:none}
+.opt span{flex:1}
+.etc{display:block;width:calc(100% - 28px);margin:6px 0 4px 28px;min-height:64px;resize:vertical;line-height:1.5;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.err{color:var(--err);font-size:13px;margin-top:8px;display:none}
+.q.missing .err{display:block}
+.help-h{font-size:19px;margin:28px 0 10px}
+.help-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:14px}
+.help{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin:20px 0 14px}
+.help-grid .help{margin:0}
+.help h3{margin:0 0 4px;font-size:17px;color:var(--pri)}
+.help-lead{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.help-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.help-row>div{flex:1}
+.help .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pri-soft);display:grid;place-items:center}
+.help svg{width:20px;height:20px;fill:none;stroke:var(--pri);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.help .lab{display:block;font-size:12px;color:var(--mute)}
+.help .val{display:block;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.help .mail{overflow-wrap:normal;word-break:keep-all;font-size:15px}
+.help .path{font-weight:500;font-size:15px}
+.help .path i{font-style:normal;color:var(--mute);margin:0 5px}
+.help .cp{min-height:36px;padding:0 12px;font-size:14px;flex:none}
+.help-foot{display:flex;align-items:center;gap:6px;margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.help-foot span{flex:1}
+.help-foot svg{flex:none;width:16px;height:16px;stroke:var(--mute)}
+.policy{background:var(--pri-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-bottom:10px}
+.policy p{margin:0 0 4px}
+.mx{width:100%;border-collapse:collapse;font-size:14px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left;width:42%}
+.mx th{font-weight:500;color:var(--mute);font-size:13px}
+.mx input{width:20px;height:20px;accent-color:var(--pri)}
+.logo{display:flex;justify-content:center;margin:28px 0 8px}
+.logo img{display:block;width:min(240px,60%);height:auto}
+.intro p{margin:0 0 10px}
+.meta{list-style:none;padding:0;margin:12px 0 0;font-size:14px;color:var(--mute)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5}
+nav.bar div{max-width:760px;margin:auto;padding:12px 16px;display:flex;gap:10px;justify-content:space-between}
+button{font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:0 22px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--pri);border-color:var(--pri);color:#fff;flex:1;max-width:280px;margin-left:auto}
+button:disabled{opacity:.6;cursor:wait}
+button[hidden]{display:none}
+.sendmsg{color:var(--err);font-size:14px;text-align:right;max-width:760px;margin:0 auto;padding:0 16px}
+.tiny{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.card{padding:16px}.mx thead{display:none}.mx tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.mx td{display:inline-block;border:0;width:19%;padding:4px 0}.mx td:first-child{display:block;width:100%}.mx td:not(:first-child)::after{content:attr(data-l);display:block;font-size:12px;color:var(--mute);line-height:1.2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hd"><b>2026년 부산도시공사 직장 내 괴롭힘 및 성범죄 등 근절을 위한 실태조사</b><br><small id="where"></small><div class="steps" id="steps"></div></div></header>
+<main id="main"></main>
+<nav class="bar"><p class="sendmsg" id="sendmsg" role="alert"></p><div><button id="prev">이전</button><button class="go" id="next">다음</button></div></nav>
+<script>
+{
+// 로고를 넣으려면 아래 따옴표 안에 이미지 data URI(data:image/png;base64,...)를 붙여 넣으세요. 비워 두면 로고 없이 표시됩니다.
+const LOGO='';
+
+// ★ 구글 Apps Script 웹 앱 URL(https://script.google.com/macros/s/…/exec)을 따옴표 안에 붙여 넣으세요.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxGfH91dX6CJ5CY-r1MkHTnbbvp7e6MicUoEAOvepqvNC0kXzv7XnJo-LikKrO3SIBEKA/exec';
+
+const EFF='특별한 영향을 받지 않음|심리적(우울증, 불면증, 분노조절장애 등)으로 건강이 나빠졌음|신체적(두통, 복통, 구토 포함)으로 건강이 나빠졌음|근로의욕 저하 등 업무 집중도가 떨어졌음|직장 내 사건 대응, 처리절차 등에 대해 실망감을 느꼈음|직장 내 대인관계에 어려움이 생겼음|직장을 떠나고 싶다고 느꼈음|가족, 친구 등과의 관계에 어려움이 생겼음|기타';
+const WHO='기관장, 임원|상급자|동급자|하급자';
+const WHEN='근무시간 중에|근무시간 외이지만 회식, 야유회, 워크숍 등 근무와 관련된 자리에서|기타';
+const WHERE='직장 내|야유회, 워크숍 등 장소|출장, 외부미팅 등 장소|회식장소|회식 후 귀갓길|온라인(단체 채팅방, SNS, 메신저 등)|기타';
+const SAT='전혀 만족하지 않는다|만족하지 않는다|만족한다|매우 만족한다';
+const L5='매우 그렇다|다소 그런 편이다|보통이다|거의 그렇지 않은 편이다|전혀 그렇지 않은 편이다';
+const COPE6='별다른 행동을 취하지 않고 참고 넘어감|행위자에게 사과를 요구하는 등 개인적으로 처리|상사나 동료에게 도움을 요청|사내 고충상담원/외부 전문가와 상담(공식적인 대처)|행위자를 사내/외부기구에 직접 신고(공식적인 대처)|피해자가 사내/외부기구에 신고하도록 제안(공식적인 대처)';
+const NOFORMAL=k=>`넘어갈 수 있는 문제라고 생각해서|문제를 제기해도 기관/조직에서 묵인할 것 같아서|나 또는 피해자가 행위자와 사이가 불편해질까봐|나 또는 피해자가 업무 및 인사고과 등의 불이익을 받을까봐 걱정되어서|나 또는 피해자의 소문, 평판, 따돌림, 비난 등에 대한 두려움 때문에|직장을 그만두게 될까봐 두려워서|기관 내 ${k} 담당자가 공정하고 전문적으로 사건을 처리할 것 같지 않아서|대처 방법을 잘 몰라서|기타`;
+const ORGACT=k=>`적절한 조치가 없었음|${k} 행위자에 대한 조치(공간 분리, 업무 변경 등)를 취했음|피해자 보호조치(상담, 휴가, 업무/부서 이동 등)를 취했음|업무 및 인사평정 등의 불이익을 받지 않도록 하였음|${k} 행위자를 징계조치하였음|외부기관의 조치, 권고 등에 협조하였음|고충상담원과의 상담, 고충처리절차 등에 대해 충분히 안내하였음|행위자에 대해 신속하게 조사하였음|사건처리과정에서 신상보호(비밀유지/익명성 보장)를 제공하였음|동료/행위자 등에 의한 피해자 비난, 따돌림, 소문 유포 등(2차 피해)에 대해 조치하였음|기타`;
+const EXP='직접 당한 적이 있다|직접 목격한 적이 있다|직·간접적으로 들은 적이 있다|상기 2개 이상 해당|없음';
+
+const A={};
+const is=(id,...v)=>v.includes(A[id]);
+const has=(id,i)=>Array.isArray(A[id])&&A[id].includes(i);
+const grp=()=>A.SQ===0?'A':(A.SQ==null?null:'B');
+const S1=()=>A.q1!=null&&A.q1!==4, S13=()=>A.q13!=null&&A.q13!==4, S25=()=>A.q25!=null&&A.q25!==4;
+
+// t:s 단일, m 복수, x 서술, mx 행렬 / ex 단독선택 보기 / max 최대선택 / show 표시조건 / jump 안내
+const PAGES=[
+{id:'intro',title:'설문 안내',intro:true},
+{id:'sq',title:'응답자 구분',qs:[
+ {id:'SQ',n:'SQ',t:'s',q:'귀하의 직급은 어떻게 되십니까?',h:'선택한 직급에 따라 A형(관리자) 또는 B형(실무자) 문항이 제시됩니다.',o:'1~3급|4~7급|공무직, 계약직, 기간제'}]},
+{id:'p1',title:'PART 1. 직장 내 괴롭힘 실태조사',tag:'공통',qs:[
+ {id:'q1',n:'1',t:'s',q:'귀하는 현재의 직장에서 지난 1년(2025년 11월~2026년 현재) 동안에 타인으로부터 직장 내 괴롭힘과 관련한 피해를 직·간접적으로 경험한 적이 있습니까?',jump:'‘없음’을 선택하면 12번 문항으로 이동합니다.',o:EXP},
+ {id:'q2',n:'2',t:'m',q:'귀하의 경험을 바탕으로 판단할 때 우리 공사에서 발생했던 직장 내 괴롭힘 유형은 어떤 것입니까? (모두 선택)',show:S1,o:'신체에 대하여 폭행하거나 협박하는 행위|지속·반복적인 욕설이나 폭언|다른 직원들 앞 또는 온라인상에서 모욕감을 주거나 개인사에 대한 소문을 퍼뜨리는 등 명예를 훼손하는 행위|합리적 이유 없이 반복적으로 개인 심부름 등 사적인 용무를 지시하는 행위|합리적 이유 없이 업무능력이나 성과를 인정하지 않거나 조롱하는 행위|집단적으로 따돌리거나, 정당한 이유 없이 업무와 관련된 중요한 정보 또는 의사결정 과정에서 배제하거나 무시하는 행위|정당한 이유 없이 상당기간 동안 근로계약서 등에 명시되어 있는 업무와 무관한 일을 지시하거나 허드렛일만 시키는 행위|정당한 이유 없이 상당기간 동안 일을 거의 주지 않는 행위|그밖에 업무의 적정 범위를 넘어 직원에게 신체적·정신적 고통을 주거나 근무환경을 악화시키는 행위'},
+ {id:'q2_1',n:'2-1',t:'x',q:'2번 문항에서 ‘그밖에 업무의 적정 범위를 넘어 직원에게 신체적·정신적 고통을 주거나 근무환경을 악화시키는 행위’를 선택했을 경우 그 행위에 대하여 기술하여 주십시오.',show:()=>has('q2',8)},
+ {id:'q3',n:'3',t:'s',q:'귀하의 경험을 바탕으로 직장 내 괴롭힘의 행위자는 어떤 사람이었습니까?',show:S1,o:WHO},
+ {id:'q4',n:'4',t:'s',q:'피해 당시 발생 시간은 언제였습니까?',show:S1,o:WHEN},
+ {id:'q5',n:'5',t:'s',q:'피해 당시 발생 장소는 어디였습니까?',show:S1,o:WHERE},
+ {id:'q6',n:'6',t:'m',ex:[0],q:'직장 내 괴롭힘을 경험한 이후 직장 생활에 끼친 부정적인 영향이 있습니까? (모두 선택)',show:S1,o:EFF},
+ {id:'q7',n:'7',t:'s',q:'그 사건에 대해 귀하는 어떻게 대처하였습니까?',jump:'1~3번 보기를 선택하면 8번 응답 후 12번으로, 4~6번 보기(공식적인 대처)를 선택하면 9번으로 이동합니다.',show:S1,o:COPE6},
+ {id:'q8',n:'8',t:'m',q:'귀하께서 공식적인 대처를 하지 않았던 이유는 무엇입니까? (모두 선택)',jump:'응답 후 12번 문항으로 이동합니다.',show:()=>is('q7',0,1,2),o:NOFORMAL('직장 내 괴롭힘')},
+ {id:'q9',n:'9',t:'m',ex:[0],q:'공식적으로 신고한 이후, 기관에서는 어떤 조치를 취했습니까? (모두 선택)',show:()=>is('q7',3,4,5),o:ORGACT('직장 내 괴롭힘')},
+ {id:'q10',n:'10',t:'s',q:'공식적으로 신고한 이후, 기관의 사건 처리 과정에 만족하십니까?',show:()=>is('q7',3,4,5),o:SAT},
+ {id:'q11',n:'11',t:'s',q:'공식적으로 신고한 이후, 기관의 사건 처리 결과에 만족하십니까?',show:()=>is('q7',3,4,5),o:SAT},
+ {id:'q11_1',n:'11-1',t:'x',q:'기관의 사건 처리 과정 및 처리 결과에 대해 만족하지 않는다면 어떤 이유 때문입니까?',h:'10번 또는 11번에서 ‘만족하지 않는다’ 이하를 선택한 경우에만 응답',show:()=>is('q7',3,4,5)&&(is('q10',0,1)||is('q11',0,1))},
+ {id:'q12',n:'12',t:'x',q:'기타 공사에서 개선되었으면 하는 근무환경(물리적 환경·조직문화 등) 및 직장 생활에 대한 고충이 있다면 서술하여 주시기 바랍니다.'}]},
+{id:'p1a',grp:'A',title:'PART 1-A. 직장 내 괴롭힘',tag:'A형: 관리자(1~3급)',notice:1,qs:[
+ {id:'A1',n:'A1',t:'m',ex:[6],q:'지난 1년(2025년 11월~2026년 현재) 동안 하급자(부서원)로부터 다음과 같은 행위를 경험한 적이 있습니까? (모두 선택)',o:'정당한 업무지시에 대한 집단적·반복적 거부 또는 무시|폭언·모욕 등 인격을 무시하는 언행|근거 없는 신고·민원 제기를 암시하거나 위협하는 행위|온라인(메신저, SNS 등)에서의 비방·조롱|업무 정보 공유 거부 등 의도적인 업무 방해|기타|경험한 적 없음'},
+ {id:'A2',n:'A2',t:'s',q:'관리자로서 정당한 업무지시·지도와 직장 내 괴롭힘의 경계를 판단하기 어렵다고 느낀 적이 있습니까?',o:'자주 있다|가끔 있다|거의 없다|전혀 없다'},
+ {id:'A3',n:'A3',t:'s',q:'지난 1년(2025년 11월~2026년 현재) 동안 부서 내 직장 내 괴롭힘 사실을 신고 받거나 직접 인지한 적이 있습니까?',jump:'‘없다’를 선택하면 A4번 문항으로 이동합니다.',o:'있다|없다'},
+ {id:'A3_1',n:'A3-1',t:'m',ex:[4],q:'인지 후 어떤 조치를 하였습니까? (모두 선택)',show:()=>A.A3===0,o:'객관적인 사실관계 확인|피해자 의견 청취 및 보호조치(근무장소 변경, 유급휴가 등)|담당부서(노무파트) 또는 고충상담원에 연계|당사자 간 화해 권유|별도의 조치를 하지 않음|기타'},
+ {id:'A3_2',n:'A3-2',t:'m',q:'조치 과정에서 어려웠던 점은 무엇입니까? (모두 선택)',show:()=>A.A3===0,o:'처리 절차와 관리자의 조치 의무를 잘 몰라서|괴롭힘 해당 여부 등 사실관계 판단이 어려워서|당사자 모두 부서원이라 중립을 유지하기 어려워서|업무 공백 및 부서 분위기 악화가 우려되어서|비밀유지에 대한 부담이 커서|본인에 대한 역신고 또는 불이익이 우려되어서|기타'},
+ {id:'A4',n:'A4',t:'s',q:'평소 업무지시나 피드백을 할 때, 부서원의 입장에서 괴롭힘으로 느껴질 수 있는지 스스로 점검하고 있습니까?',o:'항상 점검한다|대체로 점검한다|가끔 점검한다|거의 점검하지 않는다'},
+ {id:'A5',n:'A5',t:'m',max:2,q:'관리자로서 직장 내 괴롭힘 예방·대응을 위해 가장 필요한 지원은 무엇입니까? (2개까지 선택)',o:'관리자용 판단기준 및 사례 가이드|사건 인지 시 초기 대응 매뉴얼 및 상담 핫라인|리더십·소통 코칭|외부 전문가(노무사·변호사 등) 자문 지원|관리자 대상 심리상담 지원|하급자의 부당한 행위로부터 관리자를 보호하는 절차|기타'}]},
+{id:'p1b',grp:'B',title:'PART 1-B. 직장 내 괴롭힘',tag:'B형: 실무자(4~7급, 공무직 등)',notice:1,qs:[
+ {id:'B1',n:'B1',t:'m',ex:[7],q:'지난 1년(2025년 11월~2026년 현재) 동안 상급자(관리자)로부터 다음과 같은 행위를 경험한 적이 있습니까? (모두 선택)',o:'업무시간 외(퇴근 후·휴일) 불필요한 업무 연락이나 지시|휴가·유연근무 등 정당한 권리 사용을 제한하거나 눈치를 주는 행위|회식·행사 참석 강요|성과 가로채기 또는 부당한 업무 전가|다른 직원 앞에서의 공개적 질책이나 인격 모독|개인 심부름 등 사적 용무 지시|기타|경험한 적 없음'},
+ {id:'B2',n:'B2',t:'s',q:'소속 부서의 관리자는 직장 내 괴롭힘 예방과 상호 존중하는 분위기 조성을 위해 노력한다고 생각하십니까?',o:L5},
+ {id:'B3',n:'B3',t:'s',q:'직장 내 괴롭힘이 발생한다면 소속 부서의 관리자에게 알리고 도움을 요청할 수 있다고 생각하십니까?',jump:'‘그렇다’를 선택하면 B4번 문항으로 이동합니다.',o:'그렇다|아니다'},
+ {id:'B3_1',n:'B3-1',t:'m',q:'관리자에게 도움을 요청하기 어렵다고 생각하는 이유는 무엇입니까? (모두 선택)',show:()=>A.B3===1,o:'관리자가 행위자이거나 행위자와 가까운 관계일 수 있어서|비밀이 유지되지 않을 것 같아서|문제를 축소하거나 덮으려 할 것 같아서|근무평정 등에서 불이익을 받을 것 같아서|관리자가 사건을 처리할 역량이 부족할 것 같아서|기타'},
+ {id:'B4',n:'B4',t:'m',max:2,q:'상급자의 업무지시·평가 방식 중 가장 개선이 필요하다고 생각하는 것은 무엇입니까? (2개까지 선택)',o:'업무지시의 명확성·일관성|피드백 방식(공개 질책, 감정적 표현 등)|업무 배분의 공정성|근무시간 외 연락|평가 기준의 투명성|구성원 의견 경청|기타'},
+ {id:'B5',n:'B5',t:'x',q:'직장 내 괴롭힘 예방과 존중하는 조직문화를 위해 관리자에게 바라는 점이 있다면 자유롭게 기술해 주십시오.'}]},
+{id:'p2',title:'PART 2. 직장 내 성범죄 등 실태조사',tag:'공통',qs:[
+ {id:'q13',n:'13',t:'s',q:'귀하는 현재의 직장에서 지난 1년(2025년 11월~2026년 현재) 동안에 타인으로부터 직장 내 성범죄 등(성희롱, 성폭력, 스토킹 범죄)과 관련한 피해를 직·간접적으로 경험한 적이 있습니까?',jump:'‘없음’을 선택하면 25번 문항으로 이동합니다.',o:EXP},
+ {id:'q14',n:'14',t:'m',q:'직장 내 성범죄 등을 직·간접적으로 경험한 적이 있다면 어떤 유형이었습니까? (모두 선택)',show:S13,o:'성적으로 불쾌감을 주는 농담이나 욕설(음담패설)을 하는 행위(전화, 문자, SNS 포함)|외모, 옷차림, 몸매 등에 대한 비하나 평가를 하는 행위|개인의 성적 사실관계를 묻거나 성적인 내용의 정보를 유포(퍼뜨리는)하는 행위|성적으로 불쾌감을 주는 사진, 이미지, 영상 등을 게시하거나 보여주는 행위(전화, 문자, SNS 등을 이용하는 경우 포함)|성적인 느낌으로 위아래를 훑어보거나 신체 부위(가슴, 엉덩이 등)를 응시하는 행위|신체 부위를 노출하거나 만지는 행동을 보여주는 행위|입맞춤, 포옹 또는 뒤에서 껴안는 등의 신체적 접촉행위|가슴, 엉덩이 등 특정 신체부위를 만지는 행위|안마나 애무를 강요하는 행위|원치 않는 만남이나 교제를 강요하는 행위(사적 만남)|성적인 요구에 대한 불응을 이유로 고용, 평가 등의 불이익을 주는 행위|회식에서 술을 따르거나, 옆에 앉도록 강요하는 행위|원치 않는 성적 관계를 요구하는 행위|강제로 성관계를 하거나 성관계를 시도하는 행위|동의없이 신체 일부를 촬영하는 행위|신체 일부를 촬영한 사진 또는 영상물(동의, 비동의 모두 포함)을 유포하거나 유포하겠다고 협박한 행위|심신 상실 또는 항거 불능의 상태를 이용해 성적 관계를 하거나 시도한 행위(만취한 피해자와 성관계를 하거나 시도한 행위)|허위합성물(딥페이크)을 생산, 유포하거나 유포하겠다고 협박한 행위|의사에 반해 반복적으로 따라다니거나 접근·연락하는 행위|기타 사회통념상 성적 굴욕감 또는 혐오감을 느끼게 하는 행위'},
+ {id:'q15',n:'15',t:'s',q:'귀하의 경험을 바탕으로 직장 내 성범죄 등의 행위자는 어떤 사람이었습니까?',show:S13,o:WHO},
+ {id:'q16',n:'16',t:'s',q:'귀하의 경험을 바탕으로 직장 내 성범죄 등의 행위자 성별은 무엇이었습니까?',show:S13,o:'여성(동성)|여성(이성)|남성(동성)|남성(이성)'},
+ {id:'q17',n:'17',t:'s',q:'피해 당시 발생 시간은 언제였습니까?',show:S13,o:WHEN},
+ {id:'q18',n:'18',t:'s',q:'피해 당시 발생 장소는 어디였습니까?',show:S13,o:WHERE},
+ {id:'q19',n:'19',t:'m',ex:[0],q:'직장 내 성범죄 등을 경험한 이후 직장 생활에 끼친 부정적인 영향이 있습니까? (모두 선택)',show:S13,o:EFF},
+ {id:'q20',n:'20',t:'s',q:'그 사건에 대해 귀하는 어떻게 대처하였습니까?',jump:'1~3번 보기를 선택하면 21번 응답 후 25번으로, 4~6번 보기(공식적인 대처)를 선택하면 22번으로 이동합니다.',show:S13,o:COPE6},
+ {id:'q21',n:'21',t:'m',q:'귀하께서 공식적인 대처를 하지 않았던 이유는 무엇입니까? (모두 선택)',jump:'응답 후 25번 문항으로 이동합니다.',show:()=>is('q20',0,1,2),o:NOFORMAL('성희롱·성폭력')},
+ {id:'q22',n:'22',t:'m',ex:[0],q:'공식적으로 신고한 이후, 기관에서는 어떤 조치를 취했습니까? (모두 선택)',show:()=>is('q20',3,4,5),o:ORGACT('성희롱·성폭력')},
+ {id:'q23',n:'23',t:'s',q:'공식적으로 신고한 이후, 기관의 사건 처리 과정에 만족하십니까?',show:()=>is('q20',3,4,5),o:SAT},
+ {id:'q24',n:'24',t:'s',q:'공식적으로 신고한 이후, 기관의 사건 처리 결과에 만족하십니까?',show:()=>is('q20',3,4,5),o:SAT},
+ {id:'q24_1',n:'24-1',t:'x',q:'기관의 사건 처리 과정 및 처리 결과에 대해 만족하지 않는다면 어떤 이유 때문입니까?',h:'23번 또는 24번에서 ‘만족하지 않는다’ 이하를 선택한 경우에만 응답',show:()=>is('q20',3,4,5)&&(is('q23',0,1)||is('q24',0,1))},
+ {id:'q25',n:'25',t:'s',q:'귀하는 현재의 직장에서 지난 1년(2025년 11월~2026년 현재) 동안에 타인으로부터 2차 피해를 직·간접적으로 경험한 적이 있습니까?',h:'2차 피해란 성희롱·성폭력 사건처리 및 회복의 전 과정에서 입는 정신적·신체적·경제적 피해 및 불이익한 처우 등을 말합니다.',jump:'‘없음’을 선택하면 36번 문항으로 이동합니다.',o:EXP},
+ {id:'q26',n:'26',t:'m',q:'2차 피해를 직·간접적으로 경험한 적이 있다면 어떤 유형이었습니까? (모두 선택)',show:S25,o:'성희롱·성폭력 피해를 말했을 때 동료, 상급자, 기관장 등으로부터 공감이나 지지를 받지 못하고 의심하거나 참으라는 얘기를 들었음|피해자(신고자)에게 부당한 처우에 대한 암시, 심리적으로 위축시키는 발언 등을 함|피해자(신고자)와 행위자와의 합의를 강요함|피해자(신고자)에게 고충상담원이 조사과정에서 사건과 관계없는 질문을 하거나 행위자 편을 드는 등 불공정하게 진행함|비밀보장에 소홀하거나 일부러 공개하여 피해자(신고자)의 신상이 공개됨|피해자(신고자)를 문제 유발자로 낙인찍고 집단 따돌림, 폭행 또는 폭언 등 정신적·신체적 손상을 가져오는 행위를 하거나 그 행위의 발생을 방치함|피해자(신고자)의 근무평정에서 차별하거나 그에 따른 임금 또는 상여금 등을 차별하여 지급함|피해자(신고자)에게 직무 배제, 정직, 감봉, 승진 제한 등 부당한 인사조치를 함|피해자(신고자)의 악의적인 소문이 유포됨|피해자(신고자)의 평판, 인적 정보, 피해 내용 등이 온·오프라인 상으로 유포됨|합리적인 이유 없이 조사 진행 등 사건처리 과정을 지연시킴|기관에서 행위자에게 책임을 가볍게 묻고 사건을 종료함|기관에서 행위자를 옹호하고 피해자(신고자)를 비난하거나 피해자(신고자)에게 책임을 전가함|다른 유사 사건 발생 시 피해자(신고자)를 거론함|피해자(신고자)에게 퇴사를 유도, 강요함|기타'},
+ {id:'q27',n:'27',t:'s',q:'귀하의 경험을 바탕으로 2차 피해의 행위자는 어떤 사람이었습니까?',show:S25,o:WHO+'|1차 피해의 행위자|기타'},
+ {id:'q28',n:'28',t:'s',q:'2차 피해 당시 발생 시간은 언제였습니까?',show:S25,o:WHEN},
+ {id:'q29',n:'29',t:'s',q:'2차 피해 당시 발생 장소는 어디였습니까?',show:S25,o:WHERE},
+ {id:'q30',n:'30',t:'m',ex:[0],q:'2차 피해를 경험한 이후 직장 생활에 끼친 부정적인 영향이 있습니까? (모두 선택)',show:S25,o:EFF},
+ {id:'q31',n:'31',t:'s',q:'2차 피해 사건에 대해 귀하는 어떻게 대처하였습니까?',jump:'1~3번 보기를 선택하면 32번 응답 후 36번으로, 4~6번 보기(공식적인 대처)를 선택하면 33번으로 이동합니다.',show:S25,o:COPE6},
+ {id:'q32',n:'32',t:'m',q:'귀하께서 공식적인 대처를 하지 않았던 이유는 무엇입니까? (모두 선택)',jump:'응답 후 36번 문항으로 이동합니다.',show:()=>is('q31',0,1,2),o:NOFORMAL('성희롱·성폭력')},
+ {id:'q33',n:'33',t:'m',ex:[0],q:'공식적으로 신고한 이후, 기관에서는 어떤 조치를 취했습니까? (모두 선택)',show:()=>is('q31',3,4,5),o:ORGACT('성희롱·성폭력')},
+ {id:'q34',n:'34',t:'s',q:'공식적으로 신고한 이후, 기관의 사건 처리 과정에 만족하십니까?',show:()=>is('q31',3,4,5),o:SAT},
+ {id:'q35',n:'35',t:'s',q:'공식적으로 신고한 이후, 기관의 사건 처리 결과에 만족하십니까?',show:()=>is('q31',3,4,5),o:SAT},
+ {id:'q35_1',n:'35-1',t:'x',q:'기관의 사건 처리 과정 및 처리 결과에 대해 만족하지 않는다면 어떤 이유 때문입니까?',h:'34번 또는 35번에서 ‘만족하지 않는다’ 이하를 선택한 경우에만 응답',show:()=>is('q31',3,4,5)&&(is('q34',0,1)||is('q35',0,1))},
+ {id:'q36',n:'36',t:'x',q:'기타 공사에서 개선되었으면 하는 성불평등한 사항이 있다면 서술하여 주시기 바랍니다.'}]},
+{id:'p2a',grp:'A',title:'PART 2-A. 직장 내 성범죄 등',tag:'A형: 관리자(1~3급)',notice:2,qs:[
+ {id:'A6',n:'A6',t:'s',q:'직장 내 성희롱 발생 사실을 알게 된 경우 사업주(관리자 포함)에게 지체 없는 조사, 피해자 보호, 행위자 징계 등 조치, 피해자에 대한 불리한 처우 금지 등의 의무가 있다는 것(남녀고용평등법 제14조)을 알고 있습니까?',o:'자세히 알고 있다|대략 알고 있다|잘 모른다|전혀 모른다'},
+ {id:'A7',n:'A7',t:'s',q:'지난 1년(2025년 11월~2026년 현재) 동안 부서 내 성희롱·성폭력 등 사실을 신고 받거나 직접 인지한 적이 있습니까?',jump:'‘없다’를 선택하면 A8번 문항으로 이동합니다.',o:'있다|없다'},
+ {id:'A7_1',n:'A7-1',t:'m',ex:[5],q:'인지 후 어떤 조치를 하였습니까? (모두 선택)',show:()=>A.A7===0,o:'피해자의 의사 확인 및 의견 청취|행위자와 피해자의 공간·업무 분리|담당부서 또는 고충상담원에 연계|피해자 신상에 대한 비밀유지 및 2차 피해 방지 안내|당사자 간 화해 권유|별도의 조치를 하지 않음|기타'},
+ {id:'A8',n:'A8',t:'m',ex:[5,6],q:'회식·워크숍 등 부서 행사를 운영할 때 성희롱 예방을 위해 실천하고 있는 것은 무엇입니까? (모두 선택)',o:'참석 여부를 자율에 맡김|음주 및 술 따르기 강요 금지|특정 좌석 배치 강요 금지|1차에서 마무리하고 귀가 여부 확인|행사 전 예방 수칙 안내|특별히 실천하는 것 없음|해당 없음(부서 행사 없음)'}]},
+{id:'p2b',grp:'B',title:'PART 2-B. 직장 내 성범죄 등',tag:'B형: 실무자(4~7급, 공무직 등)',notice:2,qs:[
+ {id:'B6',n:'B6',t:'s',q:'상급자로부터 성희롱 등 피해를 입었을 경우, 공식적으로 신고하면 불이익을 받을 것이라고 생각하십니까?',o:'매우 그렇다|다소 그렇다|별로 그렇지 않다|전혀 그렇지 않다'},
+ {id:'B7',n:'B7',t:'s',q:'성희롱 등 예방교육이 실제로 상급자의 언행 변화로 이어지고 있다고 느끼십니까?',o:L5}]},
+{id:'p3',title:'PART 3. 정책 실효성',tag:'공통',qs:[
+ {id:'q37',n:'37',t:'s',policy:true,q:'우리 공사는 아래와 같은 예방·근절 정책을 시행하고 있습니다. 이 정책들이 실제 예방에 효과가 있다고 생각하십니까?',o:L5},
+ {id:'q38',n:'38',t:'m',ex:[9],q:'앞선 정책들을 통해 직장 내 괴롭힘 및 성범죄 등과 관련해 어떤 변화가 있었다고 생각합니까? (모두 선택)',o:'직장 내 예방·대응 관련 기구가 확대됨|직장 내 사건처리 절차 준수, 피해자 보호 등 기관의 사건처리 역량이 강화됨|관리자들의 직장 내 괴롭힘 및 성범죄 등 방지를 위한 노력과 관심이 증가함|조직구성원들이 직장 내 괴롭힘 및 성범죄 등 문제에 대한 관심이 증가함|직장 내에서 문제가 되는 언행이나 관행이 줄어듦|성적 불쾌감을 유발하는 성적농담, 신체접촉 등을 조심하는 분위기가 형성됨|사건 발생 시 즉시 문제를 제기하는 분위기가 조성됨|조직구성원들이 피해자 비난 등 2차 가해에 대해 관심을 가지고 조심하는 분위기가 조성됨|사건 발생 시, 가해자의 입장이 아닌 피해자를 지지하고 피해자 입장에서 사건을 바라보는 분위기가 조성됨|변화된 점 없음|기타'},
+ {id:'q39',n:'39',t:'s',q:'우리 공사의 직장 내 괴롭힘 및 성범죄 등 고충상담원 및 사건처리 절차를 알고 있으십니까?',o:L5},
+ {id:'q40',n:'40',t:'s',q:'귀하는 본인 또는 주변인이 직장 내 괴롭힘 및 성범죄 등 사건을 경험한다면, 공사 내에 있는 고충창구를 이용하거나 고충상담원에게 상담을 받도록 권유할 생각이 있습니까?',o:'그렇다|아니다'},
+ {id:'q41',n:'41',t:'s',q:'공사 내에서 직장 내 괴롭힘 및 성범죄 등 사건이 발생한다면, 사내에서 적절한 사건처리를 해줄 것이라고 생각하십니까?',jump:'‘그렇다’를 선택하면 43번 문항으로 이동합니다.',o:'그렇다|아니다'},
+ {id:'q42',n:'42',t:'m',q:'적절한 사건처리가 이루어지지 않을 것이라고 생각하는 이유는 무엇입니까? (모두 선택)',show:()=>A.q41===1,o:'사건을 대수롭게 생각하지 않는 기관 내 분위기 때문에|사건에서 피해자 보호가 적절하게 이루어지지 않을 것 같아서|사건에서 행위자 징계가 적절하게 이루어지지 않을 것 같아서|사건처리 절차가 준수되거나 조사 등이 신속하게 진행되지 않을 것 같아서|직장 내 사건 처리 규정, 매뉴얼이 미비해서|직장 내 전담기구(담당자)가 전문적이지 않기 때문에|기타'},
+ {id:'q43',n:'43',t:'m',max:2,q:'우리 공사의 직장 내 괴롭힘 및 성범죄 등 예방·근절을 위해 가장 보완이 필요한 부분은 무엇이라고 생각하십니까? (2개까지 선택)',o:'기관장/관리자의 책임 강화|신고제도 실효성 및 신고자 보호 강화|가해자에 대한 처벌·제재 등 징계 강화|피해자 보호(익명성 보장, 모니터링을 통한 재발 방지 등) 및 지원 강화|피해자 및 조력자에 대한 2차 피해 방지|고충전담기구(고충상담원)의 전문성 및 신뢰성 강화|사건 처리 규정, 매뉴얼 정비|부서간·직급간·계층간 의사소통 활성화|사전예방·인식개선을 위한 교육 강화|수직적·권위적 조직문화 개선|기타'}]},
+{id:'p4',title:'PART 4. 조직문화 인식진단',tag:'공통',qs:[
+ {id:'q44',n:'44',t:'mx',q:'다음 각 문항에 대해 귀하의 생각과 가장 가까운 곳에 표시해 주십시오.',cols:'매우 그렇다|그렇다|보통|그렇지 않다|전혀 그렇지 않다',rows:'우리 공사에서 직장 내 괴롭힘은 심각한 문제이다|우리 공사에서 직장 내 성희롱 등은 심각한 문제이다|상급자의 정당한 업무지시와 괴롭힘의 구분 기준이 명확하다|피해 사실을 신고해도 불이익을 받지 않는다|관리자들은 괴롭힘·성희롱 예방에 적극적이다|직급과 관계없이 자유롭게 의견을 말할 수 있다|사건이 발생하면 직급과 관계없이 공정하게 처리된다|최근 1년간 우리 공사의 조직문화는 개선되었다'}]},
+{id:'p5',title:'일반사항',qs:[
+ {id:'q45a',n:'45',t:'s',q:'귀하의 성별은 어떻게 되십니까?',h:'관리자(A형) 응답자는 응답자 보호를 위해 45번(성별)과 49번(자유의견)에만 응답합니다.',show:()=>grp()==='A',o:'남성|여성|응답하지 않음'},
+ {id:'q45b',n:'45',t:'s',q:'귀하의 성별은 어떻게 되십니까?',show:()=>grp()==='B',o:'남성|여성'},
+ {id:'q46',n:'46',t:'s',q:'귀하의 나이는 어떻게 되십니까?',show:()=>grp()==='B',o:'20대|30대|40대|50대 이상'},
+ {id:'q47',n:'47',t:'s',q:'귀하의 직급은 어떻게 되십니까?',show:()=>grp()==='B',o:'4급|5급|6~7급|공무직, 계약직, 기간제'},
+ {id:'q48',n:'48',t:'s',q:'귀하의 직렬은 어떻게 되십니까?',show:()=>grp()==='B',o:'사무직(공무직, 계약직, 기간제 포함)|기술직'},
+ {id:'q49',n:'49',t:'x',q:'우리 공사의 직장 내 괴롭힘 및 성범죄 등 예방·근절을 위한 정책과 아울러 조직문화 개선을 위해 귀하께서 바라는 점이 있다면 자유롭게 기술해 주시기 바랍니다.'}]},
+{id:'done',title:'응답 완료',done:true}
+];
+for(const p of PAGES)for(const q of p.qs||[]){if(q.o)q.o=q.o.split('|');if(q.rows){q.rows=q.rows.split('|');q.cols=q.cols.split('|')}}
+const QS=PAGES.flatMap(p=>p.qs||[]);
+
+// 시트 열: 문항 번호 순서 고정 (44번은 소문항별로 한 열씩)
+const COLS=[];
+for(const q of QS){
+ if(q.id==='q45b')continue;
+ if(q.t==='mx')q.rows.forEach((r,i)=>COLS.push(`${q.n}-${i+1}. ${r}`));
+ else COLS.push(`${q.n}. ${q.q.length>40?q.q.slice(0,40)+'…':q.q}`);
+}
+const colOf=q=>`${q.n}. ${q.q.length>40?q.q.slice(0,40)+'…':q.q}`;
+
+const NOTICE={
+ 1:{title:'직장 내 괴롭힘 상담',rule:'公社 직장 내 괴롭힘 예방 및 처리지침',mail:'bsm@bmc.busan.kr',path:['NBIIS','인사','인사정보','직장내괴롭힘·갑질고충상담']},
+ 2:{title:'성범죄 등 상담',rule:'公社 성범죄 등 예방지침',mail:'penguin913@bmc.busan.kr',path:['NBIIS','인사','인사정보','성범죄 등 고충상담']}};
+const ICON_MAIL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
+const ICON_SYS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+const ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function noticeCard(n){const c=NOTICE[n];return `<section class="help" aria-label="${esc(c.title)} 안내"><h3>${esc(c.title)}</h3><p class="help-lead">&lt;${esc(c.rule)}&gt;에 따라 조치가 필요하다고 판단되면 아래 방법으로 개별 상담을 요청해 주세요.</p><div class="help-row"><span class="ic">${ICON_MAIL}</span><div><span class="lab">이메일</span><span class="val mail">${esc(c.mail).replace('@','<wbr>@')}</span></div><button type="button" class="cp" data-copy="${esc(c.mail)}">복사</button></div><div class="help-row"><span class="ic">${ICON_SYS}</span><div><span class="lab">사내 시스템</span><span class="val path">${c.path.map(esc).join('<i>›</i>')}</span></div></div><p class="help-foot">${ICON_LOCK}<span>상담 요청에 관한 모든 사항은 철저히 비밀이 보장됩니다.</span></p></section>`}
+
+let cur=0,sending=false;
+const pagesFor=()=>PAGES.filter(p=>!p.grp||p.grp===grp());
+const $=s=>document.querySelector(s);
+const visible=q=>!q.show||q.show();
+const isEtc=t=>t==='기타';
+
+function qHTML(q){
+ let h=`<div class="card q" id="w_${q.id}"><p class="qt"><span class="qn">${q.n})</span>${esc(q.q)}</p>`;
+ if(q.h)h+=`<p class="hint">※ ${esc(q.h)}</p>`;
+ if(q.jump)h+=`<span class="jump">↪ ${esc(q.jump)}</span>`;
+ if(q.policy)h+=`<div class="policy"><p><b>&lt;직장 내 괴롭힘 및 성범죄 등 예방·근절을 위해 시행 중인 정책&gt;</b></p><p>· 직장 내 괴롭힘 및 성범죄 등 예방 교육<br>· 고충상담원 구성 및 운영<br>· 온라인/오프라인을 통한 직장 내 괴롭힘, 성범죄 등 신고센터 운영<br>· 정신건강 상담 지원 등</p><p><b>&lt;2026년 직장 내 괴롭힘 및 성범죄 등 예방을 위한 노력&gt;</b></p><p>· 직급별 맞춤형 4대 폭력예방교육 시행(직장 내 괴롭힘 교육 포함)<br>· 사내 조직문화 개선 및 소통을 위한 조직문화 통합 및 소통교육 시행<br>&nbsp;&nbsp;- 직장 내 괴롭힘 예방 및 성인지 감수성 제고 교육 실시(사례 중심 롤플레잉 등 참여형 교육 병행)<br>· 「공공부문 성평등 조직문화 개선지원 사업」 연계 성평등 및 조직문화 개선교육 시행</p></div>`;
+ if(q.t==='s'||q.t==='m'){
+  const ty=q.t==='s'?'radio':'checkbox';
+  h+=q.o.map((o,i)=>`<label class="opt" data-q="${q.id}" data-i="${i}"><input type="${ty}" name="${q.id}" value="${i}"><span>${esc(o)}</span></label>${isEtc(o)?`<textarea class="etc" data-etc="${q.id}" data-ei="${i}" rows="2" placeholder="기타 내용을 직접 입력해 주세요" aria-label="기타 내용" hidden></textarea>`:''}`).join('');
+ }else if(q.t==='x'){
+  h+=`<textarea data-x="${q.id}" placeholder="자유롭게 작성해 주세요 (선택)"></textarea>`;
+ }else if(q.t==='mx'){
+  h+=`<table class="mx"><thead><tr><th>문항</th>${q.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r,ri)=>`<tr data-row="${ri}"><td>${ri+1}. ${esc(r)}</td>${q.cols.map((c,ci)=>`<td data-l="${esc(c)}"><input type="radio" name="${q.id}_${ri}" value="${ci}" data-mx="${q.id}" data-r="${ri}" aria-label="${esc(r)}: ${esc(c)}"></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ }
+ return h+`<p class="err" role="alert">이 문항에 응답해 주세요.</p></div>`;
+}
+
+function render(){
+ const ps=pagesFor();const p=ps[cur];
+ $('#steps').innerHTML=ps.map((x,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('');
+ $('#where').textContent=p.done?'응답 완료':`${cur+1} / ${ps.length-1} · ${p.title}`;
+ $('#prev').hidden=cur===0||p.done;
+ $('#next').textContent=p.intro?'설문 시작':(ps[cur+1]&&ps[cur+1].done?'제출':'다음');
+ $('#next').hidden=!!p.done;
+ $('#sendmsg').textContent='';
+ let h='';
+ if(p.intro){
+  h=`<h1>2026년 직장 내 괴롭힘 및 성범죄 등<br>근절을 위한 실태조사</h1><div class="card intro"><p>안녕하십니까?</p><p>우리 公社는 근로기준법 제76조의2(직장 내 괴롭힘의 금지) 및 남녀고용평등법 제12조(직장 내 성희롱의 금지) 등 법령을 준수하고 인권경영 실현 및 인권존중문화 확산에 이바지함을 목적으로 직장 내 괴롭힘·갑질·성범죄 등 실태조사를 시행하여 우리 公社의 현주소를 파악하고자 합니다.</p><p>올해 조사는 직급별 특성과 인식 차이를 정확히 파악하기 위하여 관리자(1~3급)와 실무자(4~7급 등)의 일부 문항을 달리 구성하였습니다. 이는 특정 집단을 평가하거나 책임을 묻기 위한 것이 아니며, 집단별 결과는 응답자를 특정할 수 없도록 통계 처리하여 정책 수립에만 활용합니다.</p><p>귀하께서 응답하신 내용은 통계법 제33조 비밀의 보호 등의 조항에 따라 절대 비밀이 보장되며, 조사내용은 정책 수립 목적 외의 다른 용도로 절대 사용되지 않습니다.</p><p>바쁘시더라도 본 설문에 협조하여 주시면 대단히 감사하겠습니다.</p><ul class="meta"><li>○ 설문기간 : 2026. 12. 1. ~ 2026. 12. 15.</li><li>○ 직장 내 괴롭힘 및 성희롱 등 행위 조사 대상 기간 : 2025. 11. ~ 현재</li><li>○ 설문대상 : 전 직원(임원 제외)</li><li>○ 소요시간 : 약 15분</li></ul></div><p class="tiny">응답 내용에 따라 해당 문항만 표시되고, 해당하지 않는 문항은 건너뜁니다. 이름이나 이메일 등 개인을 식별할 수 있는 정보는 수집하지 않습니다.</p>${LOGO?`<div class="logo"><img src="${LOGO}" alt="BMC 부산도시공사"></div>`:''}`;
+ }else if(p.done){
+  h=`<h1>응답해 주셔서 대단히 감사합니다.</h1><p class="sub" style="text-align:center">설문이 정상적으로 제출되었습니다. 이 창을 닫으셔도 됩니다.</p><h2 class="help-h">도움이 필요하시면</h2><div class="help-grid">${noticeCard(1)}${noticeCard(2)}</div>`;
+ }else{
+  h=`<h2>${esc(p.title)}</h2><p class="sub">${p.tag?esc('['+p.tag+']'):''}</p>`+p.qs.map(qHTML).join('')+(p.notice?noticeCard(p.notice):'');
+ }
+ $('#main').innerHTML=h;
+ restore();refresh();window.scrollTo(0,0);
+}
+
+function fmt(q){
+ const v=A[q.id];if(v==null)return '';
+ const e=i=>isEtc(q.o[i])&&A[q.id+'_etc']?`: ${A[q.id+'_etc']}`:'';
+ if(q.t==='s')return q.o[v]+e(v);
+ if(q.t==='m')return v.map(i=>q.o[i]+e(i)).join(' / ');
+ return v;
+}
+
+// 시트에 보낼 한 줄 (건너뛴 문항은 빈칸)
+function payload(){
+ const out={};
+ for(const q of QS){
+  if(!visible(q)||A[q.id]==null)continue;
+  if(q.t==='mx')q.rows.forEach((r,i)=>{out[`${q.n}-${i+1}. ${r}`]=A[q.id][i]!=null?q.cols[A[q.id][i]]:''});
+  else out[q.id==='q45b'?colOf(QS.find(x=>x.id==='q45a')):colOf(q)]=fmt(q);
+ }
+ return {headers:COLS,values:COLS.map(c=>out[c]==null?'':String(out[c]))};
+}
+
+function restore(){
+ for(const el of document.querySelectorAll('.opt')){const q=el.dataset.q,i=+el.dataset.i,v=A[q];el.querySelector('input').checked=Array.isArray(v)?v.includes(i):v===i}
+ for(const el of document.querySelectorAll('[data-etc]'))el.value=A[el.dataset.etc+'_etc']||'';
+ for(const el of document.querySelectorAll('[data-x]'))el.value=A[el.dataset.x]||'';
+ for(const el of document.querySelectorAll('[data-mx]'))el.checked=(A[el.dataset.mx]||{})[el.dataset.r]===+el.value;
+}
+
+// 표시 조건 재계산 + 숨겨진 문항 응답 초기화
+function refresh(){
+ let changed=true;
+ while(changed){changed=false;for(const q of QS)if(!visible(q)&&(A[q.id]!=null||A[q.id+'_etc'])){delete A[q.id];delete A[q.id+'_etc'];changed=true}}
+ for(const q of QS){const w=document.getElementById('w_'+q.id);if(w)w.classList.toggle('hide',!visible(q))}
+ for(const el of document.querySelectorAll('.opt')){
+  const q=el.dataset.q,i=+el.dataset.i,v=A[q],on=Array.isArray(v)?v.includes(i):v===i;
+  el.classList.toggle('sel',on);el.querySelector('input').checked=on;
+ }
+ for(const e of document.querySelectorAll('[data-etc]')){const v=A[e.dataset.etc],i=+e.dataset.ei;e.hidden=!(Array.isArray(v)?v.includes(i):v===i)}
+}
+
+function answered(q){
+ const v=A[q.id];
+ if(q.t==='x')return true;
+ if(q.t==='mx')return v&&q.rows.every((_,i)=>v[i]!=null);
+ const etcOn=q.o&&q.o.some((o,k)=>isEtc(o)&&(Array.isArray(v)?v.includes(k):v===k));
+ if(etcOn&&!(A[q.id+'_etc']||'').trim())return false;
+ if(q.t==='m')return Array.isArray(v)&&v.length>0;
+ return v!=null;
+}
+
+document.addEventListener('change',e=>{
+ const t=e.target;
+ const lab=t.closest('.opt');
+ if(lab){
+  const q=QS.find(x=>x.id===lab.dataset.q),i=+lab.dataset.i;
+  if(q.t==='s')A[q.id]=i;
+  else{
+   let v=Array.isArray(A[q.id])?[...A[q.id]]:[];
+   if(t.checked){
+    if(q.ex&&q.ex.includes(i))v=[i];else{v=v.filter(x=>!(q.ex||[]).includes(x));v.push(i)}
+    if(q.max&&v.length>q.max){t.checked=false;v=v.filter(x=>x!==i);flash(q,`최대 ${q.max}개까지 선택할 수 있습니다.`)}
+   }else v=v.filter(x=>x!==i);
+   if(v.length)A[q.id]=v.sort((a,b)=>a-b);else delete A[q.id];
+  }
+  if(!q.o.some((o,k)=>isEtc(o)&&(Array.isArray(A[q.id])?A[q.id].includes(k):A[q.id]===k)))delete A[q.id+'_etc'];
+  document.getElementById('w_'+q.id).classList.remove('missing');
+  refresh();
+ }
+ if(t.dataset.mx){const o=A[t.dataset.mx]||(A[t.dataset.mx]={});o[t.dataset.r]=+t.value;const w=document.getElementById('w_'+t.dataset.mx);if(answered(QS.find(x=>x.id===t.dataset.mx)))w.classList.remove('missing')}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.etc)A[t.dataset.etc+'_etc']=t.value;
+ if(t.dataset.x!=null){if(t.value.trim())A[t.dataset.x]=t.value;else delete A[t.dataset.x]}
+});
+function flash(q,msg){const w=document.getElementById('w_'+q.id),er=w.querySelector('.err');er.textContent=msg;w.classList.add('missing');setTimeout(()=>{w.classList.remove('missing');er.textContent='이 문항에 응답해 주세요.'},1800)}
+
+function submit(){
+ const btn=$('#next'),msg=$('#sendmsg');
+ if(!ENDPOINT){msg.textContent='응답 저장 주소(ENDPOINT)가 설정되지 않았습니다.';return}
+ sending=true;btn.disabled=true;$('#prev').disabled=true;btn.textContent='제출 중…';msg.textContent='';
+ const fail=()=>{sending=false;btn.disabled=false;$('#prev').disabled=false;btn.textContent='제출';msg.textContent='제출하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 [제출]을 눌러 주세요.'};
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload()),signal:ctl.signal})
+  .then(()=>{clearTimeout(tm);sending=false;btn.disabled=false;$('#prev').disabled=false;cur++;render()})
+  .catch(()=>{clearTimeout(tm);fail()});
+}
+
+$('#next').addEventListener('click',()=>{
+ if(sending)return;
+ const ps=pagesFor(),p=ps[cur];
+ if(p.qs){
+  const miss=p.qs.filter(q=>visible(q)&&!answered(q));
+  for(const q of p.qs)document.getElementById('w_'+q.id).classList.toggle('missing',miss.includes(q));
+  for(const q of miss){const er=document.getElementById('w_'+q.id).querySelector('.err');er.textContent=A[q.id]!=null?'‘기타’ 내용을 입력해 주세요.':'이 문항에 응답해 주세요.'}
+  if(miss.length){document.getElementById('w_'+miss[0].id).scrollIntoView({behavior:'smooth',block:'center'});return}
+ }
+ if(ps[cur+1]&&ps[cur+1].done){submit();return}
+ cur++;render();
+});
+$('#prev').addEventListener('click',()=>{if(cur>0&&!sending){cur--;render()}});
+document.addEventListener('click',e=>{
+ const cp=e.target.closest&&e.target.closest('.cp');
+ if(cp){const t=cp.dataset.copy,done=m=>{cp.textContent=m;setTimeout(()=>cp.textContent='복사',1500)};
+  const legacy=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();done(ok?'복사됨':'복사 실패')}catch(_){done('복사 실패')}};
+  try{navigator.clipboard.writeText(t).then(()=>done('복사됨'),legacy)}catch(_){legacy()}}
+});
+window.__survey={A,QS,payload,pagesFor,get cur(){return cur}};
+render();
+}
+</script>
+</body>
+</html>
